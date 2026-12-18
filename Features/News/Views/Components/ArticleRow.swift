@@ -26,14 +26,18 @@ struct ArticleRow: View{
                 if let summary = article.summary{
                     Text(summary).font(.caption).lineLimit(2)
                 }
+                Text(article.publishedAt.formatted(.relative(presentation: .named))).font(.caption2).foregroundStyle(.secondary)
             }
-            Text(article.publishedAt.formatted(.relative(presentation: .named))).font(.caption2).foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            FavoriteButton(article: article)
         }
     }
 }
 
 #Preview {
-    ArticleRow(article: .sample).padding()
+    ArticleRow(article: .sample)
+        .padding()
+        .environment(FavoritesStore())
 }
 
 extension Article {

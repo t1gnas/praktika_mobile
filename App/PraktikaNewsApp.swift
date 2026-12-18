@@ -9,9 +9,10 @@ import SwiftUI
 
 @main
 struct PraktikaNewsApp: App{
+    @State private var favorites = FavoritesStore()
     var body: some Scene {
         WindowGroup{
-            MainTabView()
+            MainTabView().environment(favorites)
         }
     }
 }

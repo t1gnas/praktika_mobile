@@ -13,7 +13,16 @@ struct NewsListView: View{
         _viewModel = State(initialValue: NewsViewModel(service: service))
     }
     var body: some View{
-        content.navigationTitle("Top Stories").task{ await viewModel.load()}
+        VStack(spacing: 0){
+            if !viewModel.isSearching
+            {
+                CategoryPicker(selection: $viewModel.selectedCategory)
+            }
+            content.frame(maxHeight: .infinity)
+        }.navigationTitle("Top Stories").searchable(text: $viewModel.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search news").task(id: viewModel.query){
+            await viewModel.load()
+        }
+        .navigationDestination(for: Article.self) {article in ArticleDetailView(article: article)}
     }
     
     @ViewBuilder
@@ -22,11 +31,14 @@ struct NewsListView: View{
         case .loading:
             ProgressView("Loading news...")
         case .loaded(let articles):
-            List(articles){article in ArticleRow(article: article)}.listStyle(.plain)
+            List(articles){article in NavigationLink(value: article){ArticleRow(article: article)}}.listStyle(.plain)
         case .empty:
-            ContentUnavailableView("No articles",
-            systemImage: "newspaper",
-            description: Text("There's nothing here right now. Try again later"))
+            if viewModel.isSearching{
+                ContentUnavailableView.search(text: viewModel.searchText)
+            } else {
+                ContentUnavailableView("No articles",
+                                       systemImage: "newspaper",
+                                       description: Text("There's nothing here right now. Try again later"))}
         case .failed(let message):
             ContentUnavailableView{
                 Label("Couldn't load news", systemImage: "wifi.exclamationmark")
@@ -45,6 +57,7 @@ struct NewsListView: View{
 
 #Preview("Loaded") {
     NavigationStack { NewsListView(service: MockNewsService()) }
+        .environment(FavoritesStore())
 }
 
 #Preview("Loading") {

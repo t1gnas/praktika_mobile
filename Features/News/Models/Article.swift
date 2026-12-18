@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Article: Identifiable, Hashable{
+struct Article: Identifiable, Hashable, Codable{
     let title: String
     let sourceName: String
     let author: String?

@@ -10,14 +10,14 @@ import SwiftUI
 struct MainTabView: View {
     var body: some View {
         TabView{
-            Tab("Feed", systemImage: "newspaper"){
-                NavigationStack{
-                    Text("Feed").navigationTitle("Top Stories")
+            Tab("Feed", systemImage: "newspaper") {
+                NavigationStack {
+                    NewsListView()
                 }
             }
             Tab("Favorites", systemImage: "heart"){
                 NavigationStack{
-                    Text("Favorites").navigationTitle("Favorite stories")
+                    FavoritesView()
                 }
             }
         }
@@ -26,4 +26,5 @@ struct MainTabView: View {
 
 #Preview {
     MainTabView()
+        .environment(FavoritesStore())
 }
