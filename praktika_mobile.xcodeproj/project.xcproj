@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "path": ".gitignore", "target-membership": [ "praktika_mobile/resources" ] },
     { "kind": "folder", "path": "App", "target-membership": [ "praktika_mobile" ] },
     { "kind": "folder", "path": "Resources", "target-membership": [ "praktika_mobile" ] },
     { "kind": "folder", "path": "Features", "target-membership": [ "praktika_mobile" ] },
